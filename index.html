@@ -66,37 +66,8 @@
       -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
     }
 
-    .container { max-width: 880px; margin: 0 auto; padding: 40px 28px 56px; }
+    .container { max-width: 880px; margin: 0 auto; padding: 56px 28px 56px; }
 
-    /* ── Top navigation pills ──────────────────────────── */
-    .topnav {
-      position: sticky; top: 0; z-index: 50;
-      display: flex; justify-content: center;
-      padding: 16px 0 14px;
-      background: linear-gradient(180deg, rgba(7,8,13,.92) 55%, rgba(7,8,13,0));
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    }
-    .topnav ul {
-      list-style: none; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
-    }
-    .topnav a {
-      display: inline-block; text-decoration: none;
-      font-size: 15px; font-weight: 500; color: #d6d9e4;
-      padding: 9px 20px; border-radius: 999px;
-      background: rgba(255,255,255,.045);
-      border: 1px solid rgba(255,255,255,.1);
-      transition: color .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
-    }
-    .topnav a:hover {
-      color: #fff; border-color: rgba(103,232,249,.45);
-      box-shadow: 0 0 12px -2px rgba(103,232,249,.35);
-    }
-    .topnav a.active {
-      color: #fff; background: rgba(103,232,249,.06);
-      border-color: rgba(103,232,249,.75);
-      box-shadow: 0 0 14px -1px rgba(103,232,249,.55), inset 0 0 10px -4px rgba(103,232,249,.5);
-    }
-    [id] { scroll-margin-top: 80px; }
 
     /* ── Header / Hero ─────────────────────────────────── */
     .hero {
@@ -247,8 +218,6 @@
     /* ── Responsive ────────────────────────────────────── */
     @media (max-width: 720px) {
       .container { padding: 24px 20px 40px; }
-      .topnav ul { gap: 6px; }
-      .topnav a { font-size: 13.5px; padding: 7px 14px; }
       .hero { grid-template-columns: 1fr; gap: 28px; }
       .photo-wrap { order: -1; width: 128px; height: 128px; border-radius: 24px; }
       .photo { border-radius: 22px; }
@@ -265,15 +234,6 @@
   <div class="grid-overlay" aria-hidden="true"></div>
 
   <main class="container">
-
-    <!-- ═══════════ TOP NAV ═══════════ -->
-    <nav class="topnav" aria-label="Sections">
-      <ul>
-        <li><a href="#main" class="active">Main</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#publications">Publications</a></li>
-      </ul>
-    </nav>
 
     <!-- ═══════════ HERO ═══════════ -->
     <header id="main" class="hero reveal">
@@ -397,18 +357,6 @@
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    // 현재 보고 있는 섹션의 버튼 강조
-    const navLinks = [...document.querySelectorAll('.topnav a')];
-    const targets = navLinks.map(a => document.querySelector(a.getAttribute('href')));
-    function updateActive() {
-      const y = window.scrollY + 120;
-      let idx = 0;
-      targets.forEach((el, i) => { if (el && el.offsetTop <= y) idx = i; });
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) idx = targets.length - 1;
-      navLinks.forEach((a, i) => a.classList.toggle('active', i === idx));
-    }
-    window.addEventListener('scroll', updateActive, { passive: true });
-    updateActive();
   </script>
 </body>
 </html>
