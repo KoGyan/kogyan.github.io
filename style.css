@@ -1,5 +1,3 @@
-/* Gaeun Ko — personal site styles */
-
 :root {
   --bg: #07080d;
   --bg-soft: #0d0f17;
@@ -10,9 +8,9 @@
   --text: #eceef5;
   --text-dim: #9aa0b4;
   --text-faint: #636a80;
-  --accent-1: #a78bfa; /* lavender */
-  --accent-2: #67e8f9; /* cyan */
-  --accent-3: #f0abfc; /* pink */
+  --accent-1: #a78bfa;
+  --accent-2: #67e8f9;
+  --accent-3: #f0abfc;
   --grad: linear-gradient(120deg, var(--accent-1), var(--accent-2) 55%, var(--accent-3));
   --radius: 16px;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -31,7 +29,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ── Luminous background ───────────────────────────── */
 .aurora {
   position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden;
 }
@@ -59,8 +56,6 @@ body {
 
 .container { max-width: 880px; margin: 0 auto; padding: 56px 28px 56px; }
 
-
-/* ── Header / Hero ─────────────────────────────────── */
 .hero {
   display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center;
   padding: 32px 0 44px;
@@ -106,7 +101,6 @@ h1 {
   transform: translateY(-1px);
 }
 
-/* Profile photo — leave empty, add <img> later */
 .photo-wrap {
   position: relative; width: 176px; height: 176px; border-radius: 28px; padding: 2px;
   background: var(--grad); background-size: 200% 200%;
@@ -123,7 +117,6 @@ h1 {
 .photo svg { width: 34px; height: 34px; stroke: var(--text-faint); }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* ── Sections ──────────────────────────────────────── */
 section { padding: 40px 0; border-top: 1px solid var(--border); }
 .section-title {
   display: flex; align-items: center; gap: 12px;
@@ -156,7 +149,6 @@ section { padding: 40px 0; border-top: 1px solid var(--border); }
 .item .sub { font-size: 13.5px; color: var(--text-dim); margin-top: 2px; }
 .item .date { font-family: var(--mono); font-size: 12px; color: var(--text-faint); margin-top: 4px; }
 
-/* Interests */
 .tags { display: flex; flex-wrap: wrap; gap: 10px; }
 .tag {
   position: relative; font-size: 13.5px; font-weight: 500; color: #d9dcea;
@@ -172,7 +164,6 @@ section { padding: 40px 0; border-top: 1px solid var(--border); }
   box-shadow: 0 0 20px -4px rgba(167,139,250,.45);
 }
 
-/* Publications */
 .year {
   font-family: var(--mono); font-size: 13px; color: var(--text-faint);
   margin: 4px 0 14px;
@@ -202,11 +193,9 @@ footer {
   font-size: 12.5px; color: var(--text-faint); font-family: var(--mono);
 }
 
-/* Fade-in on scroll */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
 
-/* ── Responsive ────────────────────────────────────── */
 @media (max-width: 720px) {
   .container { padding: 24px 20px 40px; }
   .hero { grid-template-columns: 1fr; gap: 28px; }
