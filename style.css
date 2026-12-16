@@ -101,6 +101,28 @@ h1 {
   transform: translateY(-1px);
 }
 
+button.btn { font-family: inherit; cursor: pointer; }
+.email-btn .copy-icon { display: none; width: 14px; height: 14px; opacity: .6; }
+.email-btn.open .copy-icon { display: inline-block; }
+.email-btn.open .email-label { font-family: var(--mono); font-size: 13px; user-select: all; }
+.email-btn.copied {
+  border-color: rgba(103,232,249,.7);
+  box-shadow: 0 0 14px -2px rgba(103,232,249,.5);
+}
+.email-btn.copied .copy-icon { stroke: var(--accent-2); opacity: 1; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 32px; z-index: 100;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+  font-size: 13px; font-family: var(--mono); color: var(--text);
+  padding: 9px 16px; border-radius: 10px;
+  background: rgba(16,18,28,.92); border: 1px solid rgba(103,232,249,.35);
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,.6), 0 0 18px -6px rgba(103,232,249,.45);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
 .photo-wrap {
   position: relative; width: 176px; height: 176px; border-radius: 28px; padding: 2px;
   background: var(--grad); background-size: 200% 200%;
